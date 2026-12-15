@@ -1,10 +1,3 @@
-
-/* =========================================
-   JOSRAM PERSONAL PORTFOLIO
-   Joshua Albert Mwendwa
-   ========================================= */
-
-
 /* 1. GLOBAL SETTINGS */
 
 :root {
@@ -330,7 +323,6 @@ section {
     color: var(--gold-light);
     font-size: 10px;
 }
-
 
 /* 5. IDENTITY STRIP */
 
@@ -908,4 +900,55 @@ button:focus-visible {
 ::selection {
     background: var(--gold);
     color: #080d19;
+}
+/* 18. Theme variables */
+/* THEME VARIABLES */
+:root {
+    --bg-color: #050914;
+    --surface-color: #0b1425;
+    --text-color: #ffffff;
+    --secondary-text: #b0bec5;
+    --accent-color: #00ff9d;
+}
+
+body.light-mode {
+    --bg-color: #f4f7fb;
+    --surface-color: #ffffff;
+    --text-color: #101828;
+    --secondary-text: #526174;
+    --accent-color: #007f63;
+}
+
+/* APPLY THEME */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header, nav, section, footer, .card {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light-mode header,
+body.light-mode nav,
+body.light-mode footer,
+body.light-mode .card {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+/* THEME BUTTON */
+.theme-toggle {
+    background: var(--surface-color);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 10px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.theme-toggle:hover {
+    opacity: 0.8;
 }
