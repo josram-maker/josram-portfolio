@@ -901,54 +901,64 @@ button:focus-visible {
     background: var(--gold);
     color: #080d19;
 }
-/* 18. Theme variables */
-/* THEME VARIABLES */
-:root {
-    --bg-color: #050914;
-    --surface-color: #0b1425;
-    --text-color: #ffffff;
-    --secondary-text: #b0bec5;
-    --accent-color: #00ff9d;
-}
 
-body.light-mode {
-    --bg-color: #f4f7fb;
-    --surface-color: #ffffff;
-    --text-color: #101828;
-    --secondary-text: #526174;
-    --accent-color: #007f63;
-}
+/* PREMIUM PORTFOLIO THEME TOGGLE */
 
-/* APPLY THEME */
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-header, nav, section, footer, .card {
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body.light-mode header,
-body.light-mode nav,
-body.light-mode footer,
-body.light-mode .card {
-    background-color: var(--surface-color);
-    color: var(--text-color);
-}
-
-/* THEME BUTTON */
-.theme-toggle {
-    background: var(--surface-color);
-    color: var(--accent-color);
-    border: 1px solid var(--accent-color);
-    padding: 10px 16px;
-    border-radius: 25px;
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #d4af37;
     cursor: pointer;
-    font-weight: bold;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.theme-toggle:hover {
-    opacity: 0.8;
+.theme-switch:hover {
+    background: rgba(212, 175, 55, 0.12);
+    transform: translateY(-2px);
+}
+
+.theme-icon {
+    font-size: 16px;
+}
+
+.switch-track {
+    width: 40px;
+    height: 21px;
+    border-radius: 20px;
+    background: #d4af37;
+    position: relative;
+}
+
+.switch-thumb {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    background: #101c35;
+    transition: transform 0.3s ease;
+}
+
+body.light-mode .switch-thumb {
+    transform: translateX(19px);
+    background: white;
+}
+
+body.light-mode .theme-switch {
+    color: #172b4d;
+    background: #ffffff;
+    border-color: #d4af37;
+}
+
+body.light-mode .switch-track {
+    background: #172b4d;
 }
