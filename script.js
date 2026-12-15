@@ -1,9 +1,3 @@
-
-/* =========================================
-   JOSRAM PORTFOLIO WEBSITE
-   JavaScript Functionality
-========================================= */
-
 // 1. MOBILE NAVIGATION MENU
 
 const menuToggle = document.getElementById("menuToggle");
@@ -197,3 +191,35 @@ console.log(
 console.log(
     "Creative Technology | Software Engineering | Digital Innovation"
 );
+
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+    document.body.classList.toggle(
+        "light-mode",
+        theme === "light"
+    );
+
+    if (themeToggle) {
+        themeToggle.querySelector(".theme-icon").textContent =
+            theme === "light" ? "☾" : "☀";
+
+        themeToggle.querySelector(".theme-label").textContent =
+            theme === "light" ? "Dark Mode" : "Light Mode";
+    }
+
+    localStorage.setItem("portfolio-theme", theme);
+}
+
+setTheme(localStorage.getItem("portfolio-theme") || "dark");
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const nextTheme =
+            document.body.classList.contains("light-mode")
+                ? "dark"
+                : "light";
+
+        setTheme(nextTheme);
+    });
+}
